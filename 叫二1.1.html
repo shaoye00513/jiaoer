@@ -281,6 +281,57 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
     padding-right:max(60px, env(safe-area-inset-right, 0px));
   }
 }
+/* 叫花色 / 叫特殊牌：紧凑浮层，靠上摆放，不盖住自己的手牌 */
+.modal.pick-modal{
+  align-items:flex-start;
+  justify-content:center;
+  padding:10px 12px;
+  background:linear-gradient(180deg, rgba(0,0,0,.46) 0%, rgba(0,0,0,.06) 50%, rgba(0,0,0,0) 100%);
+}
+.modal.pick-modal .modal-card{
+  width:min(460px,94%);
+  max-height:calc(100% - 130px);
+  padding:10px 14px;
+  border-radius:12px;
+  overflow:auto;
+}
+.modal.pick-modal h2{font-size:18px;margin-bottom:4px;}
+.modal.pick-modal h2 small{font-size:10px;margin-left:4px;}
+.modal.pick-modal p,.modal.pick-modal li{font-size:12px;line-height:1.5;}
+.modal.pick-modal p{margin:4px 0;}
+.modal.pick-modal .muted{font-size:10px;line-height:1.4;}
+.modal.pick-modal .suit-grid{grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px;}
+.modal.pick-modal .suitbtn{padding:7px 4px;border-radius:8px;gap:2px;}
+.modal.pick-modal .suitbtn .big{font-size:22px;}
+.modal.pick-modal .suitbtn .small{font-size:9px;line-height:1.3;}
+.modal.pick-modal .declare-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0 4px;}
+.modal.pick-modal .declare-btns .btn{width:auto;padding:6px 8px;font-size:12px;text-align:left;}
+.modal.pick-modal .declare-btns .btn small{font-size:9px;margin-top:1px;}
+.modal.pick-modal .btnrow{margin-top:6px;justify-content:center;}
+.modal.pick-modal .btnrow .btn{padding:5px 10px;font-size:11px;}
+@media (max-height:500px) and (orientation:landscape){
+  .modal.pick-modal .modal-card{padding:8px 10px;}
+  .modal.pick-modal h2{font-size:16px;}
+  .modal.pick-modal .suitbtn .big{font-size:19px;}
+  .modal.pick-modal .suitbtn .small{font-size:8px;}
+}
+/* 剩 3 张警报灯 */
+.alarm-lamp{display:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7b0 0 12%,#ff665c 28%,#e00000 68%,#5c0000 100%);border:1px solid #ffd6cc;box-shadow:0 0 8px rgba(255,50,40,.9);}
+.seat.low .alarm-lamp{display:block;position:absolute;top:-5px;right:-5px;z-index:5;animation:alarmLamp .45s infinite alternate;}
+.you-line.low .alarm-lamp{display:inline-block;flex:0 0 auto;animation:alarmLamp .45s infinite alternate;}
+.seat.low{border-color:#ff5145!important;animation:seatAlarm .55s infinite alternate;}
+.seat.low .pinfo{color:#ff8278;font-weight:700;}
+.you-line.low{color:#ff8278;}
+.you-line.low #youCnt{color:#ff8278;font-weight:700;}
+.you-line.low .avatar{box-shadow:0 0 0 2px #ff3b30,0 0 12px rgba(255,59,48,.8);}
+#hand.low{filter:drop-shadow(0 0 7px rgba(255,59,48,.7));}
+@keyframes alarmLamp{from{opacity:.3;filter:brightness(.65)}to{opacity:1;filter:brightness(1.35);box-shadow:0 0 14px #ff3b30,0 0 24px rgba(255,59,48,.85)}}
+@keyframes seatAlarm{from{box-shadow:0 0 0 1px rgba(255,60,50,.35),0 0 8px rgba(255,60,50,.3)}to{box-shadow:0 0 0 2px rgba(255,80,60,.9),0 0 22px rgba(255,60,50,.8)}}
+@media (max-height:500px) and (orientation:landscape){
+  .alarm-lamp{width:10px;height:10px;}
+  .seat.low .alarm-lamp{top:-3px;right:-3px;}
+  .you-line.low .alarm-lamp{width:9px;height:9px;}
+}
 </style>
 </head>
 <body>
@@ -309,6 +360,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
             <div class="prole" id="rl2"></div>
           </div>
           <div class="backs"><div class="card back mini"></div><div class="card back mini"></div><div class="card back mini"></div></div>
+          <span class="alarm-lamp" aria-hidden="true"></span>
         </div>
         <div class="seat seat-left" id="seat1">
           <div class="avatar" id="av1">1</div>
@@ -318,6 +370,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
             <div class="prole" id="rl1"></div>
           </div>
           <div class="backs"><div class="card back mini"></div><div class="card back mini"></div></div>
+          <span class="alarm-lamp" aria-hidden="true"></span>
         </div>
         <div class="seat seat-right" id="seat3">
           <div class="avatar" id="av3">3</div>
@@ -327,6 +380,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
             <div class="prole" id="rl3"></div>
           </div>
           <div class="backs"><div class="card back mini"></div><div class="card back mini"></div></div>
+          <span class="alarm-lamp" aria-hidden="true"></span>
         </div>
         <div class="center">
           <div class="trick-label" id="trickLabel"></div>
@@ -355,7 +409,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
     </aside>
   </main>
   <footer>
-    <div class="you-line" id="youLine"><div class="avatar you-avatar" id="av0">你</div><span id="youRole"></span><span id="youCnt" class="muted"></span></div>
+    <div class="you-line" id="youLine"><div class="avatar you-avatar" id="av0">你</div><span id="youRole"></span><span id="youCnt" class="muted"></span><span class="alarm-lamp" aria-hidden="true"></span></div>
     <div id="hand"></div>
     <div class="controls">
       <button class="btn ghost" id="btnManage">托管</button>
@@ -469,7 +523,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
 </div>
 
 <!-- 叫特殊牌 -->
-<div class="modal" id="mBid">
+<div class="modal pick-modal" id="mBid">
   <div class="modal-card">
     <h2>叫特殊牌 <small>三家按顺序</small></h2>
     <p id="bidInfo"></p>
@@ -480,7 +534,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
 </div>
 
 <!-- 叫牌 -->
-<div class="modal" id="mCall">
+<div class="modal pick-modal" id="mCall">
   <div class="modal-card">
     <h2>你先叫牌</h2>
     <p>叫一种花色的 2：持有这张 2 的人会成为你的暗友（2 打 2）；如果你自己手里就有这张 2，叫它就是<strong style="color:var(--gold)">暗包</strong>（1 打 3）。</p>
@@ -503,7 +557,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
 <div class="modal" id="mOpenHand">
   <div class="modal-card">
     <h2 id="openHandTitle">明牌手牌</h2>
-    <p class="muted">明牌庄家的手牌对所有人公开，出牌后会减少。</p>
+    <p class="muted">庄家的手牌对所有人公开，出牌后会减少。</p>
     <div class="openhand-grid" id="openHandCards"></div>
     <div class="btnrow"><button class="btn primary" id="btnCloseOpenHand">关闭</button></div>
   </div>
@@ -567,6 +621,11 @@ let cardSeq = 0;
 let roundCounter = 0;
 let toastTimer = null;
 let firstRoundHintRoundId = 0;
+let audioCtx = null;
+let audioUnlocked = false;
+let alarmRoundId = -1;
+let alarmNotified = [false,false,false,false];
+let lastAlarmSoundAt = 0;
 let AUTO = false;
 let autoRoundsDone = 0;
 let AI_SEATS = [1, 2, 3];
@@ -640,7 +699,7 @@ function newState(){
     turn: null, current: null, lastPlay: null, passCount: 0,
     phase: 'idle', winner: null, nextDealer: null,
     roundDeltas: [0,0,0,0], selected: new Set(), log: [],
-    publicReveal: null, roundTitle: null, roundWonByDragon: false, openHand: null,
+    publicReveal: null, roundTitle: null, roundWonByDragon: false, shunBeaten: false, openHand: null,
     rules: Object.assign({}, RULE),
     originalDealer: null, special: null,
     managed: [false,false,false,false], turnDeadline: 0, actionSeq: 0
@@ -1044,7 +1103,7 @@ function newRound(forcedDealer){
   state.turn = null; state.current = null; state.lastPlay = null; state.passCount = 0;
   state.winner = null; state.nextDealer = null; state.call = null;
   state.selected = new Set(); state.roundDeltas = [0,0,0,0]; state.publicReveal = null;
-  state.roundTitle = null; state.roundWonByDragon = false; state.openHand = null;
+  state.roundTitle = null; state.roundWonByDragon = false; state.shunBeaten = false; state.openHand = null;
   state.originalDealer = null; state.special = null; state.turnDeadline = 0;
   closeModal('mBid'); closeModal('mCall'); closeModal('mOpenHand');
   cardSeq = 0;
@@ -1166,7 +1225,7 @@ function resolveBidding(){
 function startSpecialMode(seat, kind){
   if(ONLINE && !IS_HOST) return;
   state.dealer = seat;
-  state.call = {dealer: seat, suit: null, solo: true, teammate: -1, open: kind === 'ming', decl: kind, springBroken: false};
+  state.call = {dealer: seat, suit: null, solo: true, teammate: -1, open: kind === 'ming' || kind === 'shun', decl: kind, springBroken: false};
   state.phase = 'playing';
   state.turn = seat;
   state.current = null; state.passCount = 0; state.selected = new Set();
@@ -1228,26 +1287,15 @@ function scheduleSuitCallAI(){
   }, AUTO ? 2 : 850);
 }
 
-function checkSpringAfterPlay(idx, info){
-  const c = state.call;
-  if(!c || c.decl !== 'shun' || c.springBroken || idx !== c.dealer) return;
-  for(let i = 0; i < 4; i++){
-    if(i === c.dealer) continue;
-    const hand = state.hands[i];
-    if(!hand || !hand.length) continue;
-    if(genMoves(hand).some(function(m){ return beats(m, info); })){
-      c.springBroken = true;
-      return;
-    }
-  }
-}
-
 /* ===== 出牌流程 ===== */
 function playCards(idx, cards){
   if(ONLINE && !IS_HOST) return;
   if(!state || state.phase!=='playing' || state.turn!==idx) return;
   const info = comboInfo(cards);
   if(!info) return;
+  const shunBeater = !!(state.call && state.call.decl === 'shun' &&
+    state.current && state.current.player === state.call.dealer &&
+    idx !== state.call.dealer && beats(info, state.current.combo));
   const ids = new Set(cards.map(c=>c.id));
   state.hands[idx] = state.hands[idx].filter(c=>!ids.has(c.id));
   if(!state.discards) state.discards = [[],[],[],[]];
@@ -1266,9 +1314,15 @@ function playCards(idx, cards){
     }
   }
 
-  checkSpringAfterPlay(idx, info);
-
   addLog(NAMES[idx] + ' 出了 ' + info.name + (info.type==='dragon' ? '（一条龙！）' : '') + '：' + cards.slice().sort((a,b)=>a.r-b.r||a.s-b.s).map(cardName).join(' '));
+
+  if(shunBeater){
+    state.call.springBroken = true;
+    state.shunBeaten = true;
+    addLog(NAMES[idx] + ' 压过了顺牌');
+    endRound(idx, info, {shunBeaten: true});
+    return;
+  }
 
   if(state.hands[idx].length === 0){
     endRound(idx, info);
@@ -1382,22 +1436,27 @@ function roundScore(c, winner, info){
   return {deltas: deltas, title: title};
 }
 
-function endRound(winner, info){
+function endRound(winner, info, opts){
   if(ONLINE && !IS_HOST) return;
   if(!state || state.phase!=='playing') return;
+  const shunBeaten = !!(opts && opts.shunBeaten);
   state.phase = 'over';
   state.winner = winner;
   state.nextDealer = winner;
+  state.shunBeaten = shunBeaten;
   const c = state.call;
+  if(shunBeaten && c) c.springBroken = true;
   const scored = roundScore(c, winner, info);
   const deltas = scored.deltas;
-  const title = scored.title;
+  const title = shunBeaten ? '顺牌被压：庄家判负，赔付三家' : scored.title;
 
   for(let i=0;i<4;i++) state.scores[i] += deltas[i];
   state.roundDeltas = deltas;
   state.roundTitle = title;
   state.roundWonByDragon = !!(info && info.type==='dragon');
-  addLog('本局结束：' + title + '（' + NAMES[winner] + ' 先出完）');
+  addLog(shunBeaten
+    ? '本局结束：' + NAMES[c.dealer] + ' 的顺牌被 ' + NAMES[winner] + ' 压过，判负'
+    : '本局结束：' + title + '（' + NAMES[winner] + ' 先出完）');
   renderAll();
   showEndModal(winner, title, deltas, info);
   broadcastState();
@@ -1405,7 +1464,7 @@ function endRound(winner, info){
   if(AUTO){
     autoRoundsDone++;
     const sum = deltas.reduce(function(a,b){ return a+b; }, 0);
-    const okInv = (sum===0) && (state.hands[winner].length===0);
+    const okInv = (sum===0) && (shunBeaten || state.hands[winner].length===0);
     if(!okInv) console.error('AUTO invariant failed', sum, state.hands[winner].length);
     if(autoRoundsDone < 20){
       setTimeout(function(){ if(state && state.phase==='over') nextRound(); }, 2);
@@ -1421,20 +1480,23 @@ function endRound(winner, info){
 function showEndModal(winner, title, deltas, info){
   const c = state.call;
   const isClient = ONLINE && !IS_HOST;
+  const shunBeaten = !!state.shunBeaten;
   let teamLine = '';
   const decl = c.decl || (c.solo ? 'an' : null);
   if(decl === 'bao' || decl === 'ming' || decl === 'shun'){
-    teamLine = specialName(decl) + '：庄家 ' + NAMES[c.dealer] + (decl === 'ming' ? ' 亮出全部手牌' : '') + '，一个人打三家（1 打 3）。';
+    teamLine = specialName(decl) + '：庄家 ' + NAMES[c.dealer] + ((decl === 'ming' || decl === 'shun') ? ' 亮出全部手牌' : '') + '，一个人打三家（1 打 3）。';
     if(decl === 'shun'){
       const succeeded = !c.springBroken && winner === c.dealer;
-      teamLine += succeeded ? ' 其他三家全程没有能压过的牌，顺牌成功。' : ' 中途有人能压，顺牌失败，庄家赔付三家。';
+      if(shunBeaten) teamLine += ' ' + NAMES[winner] + ' 打出的牌压过了顺牌，庄家直接判负，赔付三家。';
+      else if(succeeded) teamLine += ' 其他三家没有压过庄家的牌，顺牌成功。';
+      else teamLine += ' 庄家没有最先出完，顺牌失败，庄家赔付三家。';
     }
   } else if(decl === 'an' || c.solo){
     teamLine = '暗包：庄家 ' + NAMES[c.dealer] + ' 一个人打三家。';
   } else {
     teamLine = '庄家 ' + NAMES[c.dealer] + ' 的暗友是 ' + NAMES[c.teammate] + '。';
   }
-  if(info && info.type==='dragon') teamLine += ' 先出完的人打出了“一条龙”，按当前积分规则结算。';
+  if(info && info.type==='dragon' && !shunBeaten) teamLine += ' 先出完的人打出了“一条龙”，按当前积分规则结算。';
 
   let rows = '';
   for(let i=0;i<4;i++){
@@ -1448,12 +1510,14 @@ function showEndModal(winner, title, deltas, info){
   document.getElementById('endTitle').textContent = '本局结束';
   document.getElementById('endBody').innerHTML =
     '<div class="result-title">'+esc(title)+'</div>' +
-    '<p>最先出完：<strong>'+esc(NAMES[winner])+'</strong></p>' +
+    (shunBeaten
+      ? '<p>压过顺牌：<strong>'+esc(NAMES[winner])+'</strong></p>'
+      : '<p>最先出完：<strong>'+esc(NAMES[winner])+'</strong></p>') +
     '<p>'+esc(teamLine)+'</p>' +
     '<table class="scoretable"><thead><tr><th>玩家</th><th class="right">本局</th><th class="right">总分</th></tr></thead><tbody>'+rows+'</tbody></table>' +
     (isClient
       ? '<p class="muted">等待房主开始下一局…</p>'
-      : '<p class="muted">下一局由本局最先出完的 '+esc(NAMES[winner])+' 坐庄。</p>');
+      : '<p class="muted">下一局由' + (shunBeaten ? '压牌的 ' : '本局最先出完的 ') + esc(NAMES[winner]) + ' 坐庄。</p>');
   closeModal('mOpenHand');
   openModal('mEnd');
 }
@@ -1489,7 +1553,8 @@ function openBidModal(){
     .forEach(function(kind){
       const b = document.createElement('button');
       b.className = 'btn primary';
-      b.innerHTML = specialName(kind) + '<small>' + specialMult(kind) + ' 倍 · 1 打 3</small>';
+      b.innerHTML = specialName(kind) + '<small>' + specialMult(kind) + ' 倍 · 1 打 3' +
+        (kind === 'shun' ? ' · 亮牌 · 被压判负' : '') + '</small>';
       b.addEventListener('click', function(){ submitBid(kind); });
       box.appendChild(b);
     });
@@ -1667,6 +1732,44 @@ function showFirstRoundHint(roundId){
   firstRoundHintRoundId = roundId;
   toast('第一局只可叫色', 3200);
 }
+function unlockAudio(){
+  if(!audioUnlocked){
+    try{
+      const C = window.AudioContext || window.webkitAudioContext;
+      if(C){ audioCtx = audioCtx || new C(); audioUnlocked = true; }
+    }catch(e){}
+  }
+  if(audioCtx && audioCtx.state === 'suspended'){
+    try{ audioCtx.resume(); }catch(e){}
+  }
+}
+function playAlarmBeep(){
+  if(AUTO || !audioUnlocked || !audioCtx) return;
+  try{
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const t0 = audioCtx.currentTime;
+    for(let k=0;k<3;k++){
+      const t = t0 + k * 0.18;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'square';
+      o.frequency.setValueAtTime(k % 2 ? 920 : 720, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.11, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + 0.14);
+    }
+  }catch(e){}
+}
+function notifyLowAlarm(seat, low){
+  if(!low || alarmNotified[seat]) return;
+  alarmNotified[seat] = true;
+  const now = Date.now();
+  if(now - lastAlarmSoundAt < 450) return;
+  lastAlarmSoundAt = now;
+  playAlarmBeep();
+}
 
 function cardImage(c){
   if(!CARD_IMG) return '';
@@ -1755,6 +1858,10 @@ function avatarChar(name){
 }
 
 function renderSeats(){
+  if(state && state.roundId !== alarmRoundId){
+    alarmRoundId = state.roundId;
+    alarmNotified = [false,false,false,false];
+  }
   for(let pos=1; pos<4; pos++){
     const i = (MY + pos) % 4;
     const cnt = (state && state.hands && state.hands[i]) ? state.hands[i].length : 0;
@@ -1766,12 +1873,22 @@ function renderSeats(){
     av.textContent = avatarChar(NAMES[i]);
     av.classList.toggle('dealer', !!(state && state.dealer === i));
     const seat = document.getElementById('seat'+pos);
+    const low = !!(state && state.phase === 'playing' && cnt > 0 && cnt <= 3);
     seat.classList.toggle('active', !!(state && state.phase==='playing' && state.turn===i));
+    seat.classList.toggle('low', low);
+    notifyLowAlarm(i, low);
   }
   const selfAv = document.getElementById('av0');
   if(selfAv) selfAv.classList.toggle('dealer', !!(state && state.dealer === MY));
-  document.getElementById('youCnt').textContent = (state && state.hands && state.hands[MY]) ? ('· ' + state.hands[MY].length + ' 张') : '';
+  const selfCnt = (state && state.hands && state.hands[MY]) ? state.hands[MY].length : 0;
+  document.getElementById('youCnt').textContent = (state && state.hands && state.hands[MY]) ? ('· ' + selfCnt + ' 张') : '';
   document.getElementById('youRole').textContent = state ? (humanRoleLabel() + (state.managed && state.managed[MY] ? ' · 托管中' : '')) : '';
+  const selfLow = !!(state && state.phase === 'playing' && selfCnt > 0 && selfCnt <= 3);
+  const youLine = document.getElementById('youLine');
+  if(youLine) youLine.classList.toggle('low', selfLow);
+  const handBox = document.getElementById('hand');
+  if(handBox) handBox.classList.toggle('low', selfLow);
+  notifyLowAlarm(MY, selfLow);
 }
 
 function renderRoleInfo(){
@@ -1806,7 +1923,7 @@ function renderRoleInfo(){
     if(MY === c.dealer){
       if(special){
         if(c.decl === 'ming') lines.push('<div class="ri-line muted">你亮出全部手牌，一个人打三家。</div>');
-        else if(c.decl === 'shun') lines.push('<div class="ri-line muted">你叫了顺牌；中途只要有人能压过你的牌，就赔付三家。</div>');
+        else if(c.decl === 'shun') lines.push('<div class="ri-line muted">你亮出全部手牌；打出的牌被其他家压过，顺牌直接判负，赔付三家。</div>');
         else lines.push('<div class="ri-line muted">你公开单挑三家。</div>');
       } else if(c.solo) lines.push('<div class="ri-line muted">你选择了一个人打三家（暗包）。</div>');
       else if(state.publicReveal && state.publicReveal.kind === 'teammate'){
@@ -1816,6 +1933,7 @@ function renderRoleInfo(){
       }
     } else if(c.solo){
       lines.push('<div class="ri-line muted">你和另外两家一起对抗'+esc(NAMES[c.dealer])+'。</div>');
+      if(c.decl === 'shun') lines.push('<div class="ri-line muted">顺牌：庄家亮出全部手牌；打出的牌被其他家压过，顺牌直接判负。</div>');
     } else if(!c.solo && MY === c.teammate){
       lines.push('<div class="ri-line muted">你的同伴：庄家 '+esc(NAMES[c.dealer])+'</div>');
     } else {
@@ -1857,8 +1975,8 @@ function renderCalledBadge(){
     if(specialBadge) specialBadge.style.display = 'none';
     if(openBadge){
       openBadge.style.display = 'flex';
-      if(openDecl) openDecl.textContent = '明牌';
-      openBadge.title = '查看明牌庄家的公开手牌';
+      if(openDecl) openDecl.textContent = specialName(c.decl || 'ming');
+      openBadge.title = '查看' + specialName(c.decl || 'ming') + '庄家的公开手牌';
     }
     return;
   }
@@ -1896,7 +2014,7 @@ function renderOpenHandModal(){
   if(!box) return;
   const c = state && state.call;
   if(!c || !c.open){ box.innerHTML = ''; return; }
-  if(title) title.textContent = '明牌手牌 · ' + (NAMES[c.dealer] || '');
+  if(title) title.textContent = specialName(c.decl || 'ming') + '手牌 · ' + (NAMES[c.dealer] || '');
   const cards = getOpenHandCards();
   box.innerHTML = '';
   if(!cards.length){
@@ -2357,6 +2475,9 @@ function bind(){
   document.addEventListener('pointermove', onHandPointerMove, {passive:false});
   document.addEventListener('pointerup', onHandPointerUp);
   document.addEventListener('pointercancel', onHandPointerCancel);
+  ['pointerdown','mousedown','touchstart','keydown'].forEach(function(ev){
+    document.addEventListener(ev, unlockAudio, {passive:true});
+  });
 }
 
 /* ===== 互联网联机：MQTT 中转，房主机算 ===== */
@@ -2658,7 +2779,8 @@ function makeSnapshot(seat){
     names: NAMES.slice(),
     roundDeltas: state.roundDeltas.slice(),
     roundTitle: state.roundTitle,
-    roundWonByDragon: state.roundWonByDragon
+    roundWonByDragon: state.roundWonByDragon,
+    shunBeaten: !!state.shunBeaten
   };
 }
 function sanitizedCallFor(seat){
@@ -2668,7 +2790,7 @@ function sanitizedCallFor(seat){
   const out = {dealer:c.dealer, suit:c.suit, solo:false, teammate:-1, open:false, decl:null};
   if(c.decl === 'bao' || c.decl === 'ming' || c.decl === 'shun'){
     out.solo = true;
-    out.open = c.decl === 'ming';
+    out.open = c.decl === 'ming' || c.decl === 'shun';
     out.decl = c.decl;
     out.suit = null;
     out.teammate = -1;
@@ -2995,6 +3117,7 @@ function clientApplySnapshot(snap){
     publicReveal: snap.publicReveal || null,
     roundTitle: snap.roundTitle || null,
     roundWonByDragon: !!snap.roundWonByDragon,
+    shunBeaten: !!snap.shunBeaten,
     openHand: snap.openHand || null,
     rules: RULE,
     originalDealer: snap.originalDealer,
