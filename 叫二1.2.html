@@ -40,6 +40,12 @@ main{flex:1 1 auto;display:flex;min-height:0;}
 .openhand-badge:hover{background:rgba(0,0,0,.52);}
 .seat.active{border-color:var(--gold);box-shadow:0 0 18px rgba(217,182,101,.4);}
 .avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#1c1308;background:linear-gradient(145deg,#e9d39a,#b89048);flex:0 0 38px;position:relative;}
+.avatar-wrap{position:relative;width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;}
+.avatar-timer{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);display:none;width:100%;height:100%;border-radius:50%;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#2c5140,#0b1f17);border:2px solid var(--gold);color:#ffe9a8;font-weight:800;font-size:17px;line-height:1;box-shadow:0 0 12px rgba(217,182,101,.55);z-index:8;pointer-events:none;letter-spacing:0;}
+.avatar-timer.show{display:flex;}
+.avatar-timer.low{border-color:#ff5145;color:#ff8a80;background:radial-gradient(circle at 35% 30%,#5a1a15,#250b08);box-shadow:0 0 16px rgba(255,50,40,.85);animation:timerPulse .55s infinite alternate;}
+.avatar-timer .unit{font-size:8px;font-weight:400;margin-left:1px;color:#c3d8cc;}
+.seat-top .avatar-timer{left:auto;right:calc(100% + 6px);bottom:auto;top:50%;transform:translateY(-50%);}
 .avatar.dealer{background:linear-gradient(145deg,#fffbe8,#ffd15c);box-shadow:0 0 0 3px rgba(255,235,170,.95),0 0 18px rgba(255,211,92,.9);color:#3b2500;}
 .avatar.dealer::after{content:"庄";position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:#b3261e;color:#fff;font:700 9px/16px "Microsoft YaHei",sans-serif;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.55);}
 .seat-meta{line-height:1.35;}
@@ -62,8 +68,6 @@ main{flex:1 1 auto;display:flex;min-height:0;}
 .trick-label{font-size:14px;color:#dcebe1;min-height:22px;margin-bottom:6px;}
 .trick-label b{font-size:1.45em;font-weight:800;letter-spacing:.5px;}
 .status-bar{margin-top:8px;font-size:15px;color:var(--gold);min-height:22px;font-weight:600;letter-spacing:0.5px;}
-.turn-timer{font-size:12px;color:#9db8a9;min-height:16px;letter-spacing:0.5px;}
-.turn-timer.low{color:#ff8a80;}
 #side{width:262px;flex:0 0 262px;background:#0b211a;border-left:1px solid rgba(217,182,101,.18);display:flex;flex-direction:column;overflow:hidden;}
 #side .pblock{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06);}
 #side .pblock.grow{flex:1;min-height:0;display:flex;flex-direction:column;}
@@ -80,6 +84,9 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
 .you-line{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;color:#d5e3d9;min-height:20px;}
 .you-line b{color:var(--gold);}
 .you-line .avatar{width:26px;height:26px;flex-basis:26px;font-size:12px;}
+.you-line .avatar-wrap{width:26px;height:26px;flex-basis:26px;}
+.you-line .avatar-timer{font-size:12px;border-width:1.5px;bottom:calc(100% + 8px);}
+.you-line .avatar-timer .unit{font-size:6px;}
 .you-line .avatar.dealer::after{right:-4px;top:-4px;bottom:auto;width:14px;height:14px;font-size:8px;line-height:14px;}
 #youRole{color:var(--gold);}
 #hand{display:flex;justify-content:center;align-items:flex-end;gap:4px;min-height:108px;padding-top:14px;touch-action:none;}
@@ -194,8 +201,14 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
   #table{border-radius:12px;box-shadow:inset 0 0 40px rgba(0,0,0,.65),0 0 0 4px #2b1d0f,0 0 0 5px #4a3520;}
   .seat{padding:3px 5px;gap:4px;min-width:0;border-radius:8px;}
   .avatar{width:24px;height:24px;flex-basis:24px;font-size:11px;}
+  .avatar-wrap{width:24px;height:24px;flex-basis:24px;}
+  .avatar-timer{font-size:11px;border-width:1.5px;bottom:calc(100% + 3px);}
+  .avatar-timer .unit{font-size:6px;}
   .avatar.dealer::after{right:-3px;bottom:-3px;width:12px;height:12px;font-size:7px;line-height:12px;}
   .you-line .avatar{width:20px;height:20px;flex-basis:20px;font-size:10px;}
+  .you-line .avatar-wrap{width:20px;height:20px;flex-basis:20px;}
+  .you-line .avatar-timer{font-size:9px;border-width:1px;bottom:calc(100% + 6px);}
+  .you-line .avatar-timer .unit{font-size:5px;}
   .you-line .avatar.dealer::after{right:-3px;top:-3px;bottom:auto;width:11px;height:11px;font-size:6px;line-height:11px;}
   .seat-meta{line-height:1.15;}
   .pname{font-size:11px;}
@@ -218,7 +231,6 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
   .center{top:53%;width:33%;}
   .trick-label{font-size:11px;min-height:14px;margin-bottom:2px;}
   .status-bar{margin-top:2px;font-size:11px;min-height:14px;}
-  .turn-timer{font-size:9px;min-height:11px;}
   .discard-zone{padding:2px;gap:1px;border-radius:6px;}
   .discard-zone .card.tiny{width:22px;height:32px;border-radius:2px;}
   .discard-zone .card.face .tiny-label{font-size:8px;}
@@ -327,6 +339,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
 #hand.low{filter:drop-shadow(0 0 7px rgba(255,59,48,.7));}
 @keyframes alarmLamp{from{opacity:.3;filter:brightness(.65)}to{opacity:1;filter:brightness(1.35);box-shadow:0 0 14px #ff3b30,0 0 24px rgba(255,59,48,.85)}}
 @keyframes seatAlarm{from{box-shadow:0 0 0 1px rgba(255,60,50,.35),0 0 8px rgba(255,60,50,.3)}to{box-shadow:0 0 0 2px rgba(255,80,60,.9),0 0 22px rgba(255,60,50,.8)}}
+@keyframes timerPulse{from{box-shadow:0 0 8px rgba(255,50,40,.45)}to{box-shadow:0 0 18px rgba(255,50,40,.95)}}
 @media (max-height:500px) and (orientation:landscape){
   .alarm-lamp{width:10px;height:10px;}
   .seat.low .alarm-lamp{top:-3px;right:-3px;}
@@ -353,7 +366,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
         <div class="called-badge" id="specialBadge"><span class="called-label" id="specialBadgeLabel"></span></div>
         <button class="openhand-badge" id="openBadge" type="button"><b id="openBadgeDecl">明牌</b><span>看手牌</span></button>
         <div class="seat seat-top" id="seat2">
-          <div class="avatar" id="av2">2</div>
+          <div class="avatar-wrap"><div class="avatar" id="av2">2</div><div class="avatar-timer" id="timer2" aria-live="off"></div></div>
           <div class="seat-meta">
             <div class="pname" id="nm2">2号</div>
             <div class="pinfo">剩 <span id="cnt2">0</span> 张</div>
@@ -363,7 +376,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
           <span class="alarm-lamp" aria-hidden="true"></span>
         </div>
         <div class="seat seat-left" id="seat1">
-          <div class="avatar" id="av1">1</div>
+          <div class="avatar-wrap"><div class="avatar" id="av1">1</div><div class="avatar-timer" id="timer1" aria-live="off"></div></div>
           <div class="seat-meta">
             <div class="pname" id="nm1">1号</div>
             <div class="pinfo">剩 <span id="cnt1">0</span> 张</div>
@@ -373,7 +386,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
           <span class="alarm-lamp" aria-hidden="true"></span>
         </div>
         <div class="seat seat-right" id="seat3">
-          <div class="avatar" id="av3">3</div>
+          <div class="avatar-wrap"><div class="avatar" id="av3">3</div><div class="avatar-timer" id="timer3" aria-live="off"></div></div>
           <div class="seat-meta">
             <div class="pname" id="nm3">3号</div>
             <div class="pinfo">剩 <span id="cnt3">0</span> 张</div>
@@ -385,7 +398,6 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
         <div class="center">
           <div class="trick-label" id="trickLabel"></div>
           <div class="status-bar" id="statusBar"></div>
-          <div class="turn-timer" id="turnTimer"></div>
         </div>
         <div class="discard-zone discard-top" id="discard2"></div>
         <div class="discard-zone discard-left" id="discard1"></div>
@@ -409,7 +421,7 @@ footer{flex:0 0 auto;padding:4px 16px 8px;background:linear-gradient(180deg,#0a1
     </aside>
   </main>
   <footer>
-    <div class="you-line" id="youLine"><div class="avatar you-avatar" id="av0">你</div><span id="youRole"></span><span id="youCnt" class="muted"></span><span class="alarm-lamp" aria-hidden="true"></span></div>
+    <div class="you-line" id="youLine"><div class="avatar-wrap"><div class="avatar you-avatar" id="av0">你</div><div class="avatar-timer" id="timer0" aria-live="off"></div></div><span id="youRole"></span><span id="youCnt" class="muted"></span><span class="alarm-lamp" aria-hidden="true"></span></div>
     <div id="hand"></div>
     <div class="controls">
       <button class="btn ghost" id="btnManage">托管</button>
@@ -2300,18 +2312,27 @@ function hostTurnTimeout(rid, phase, turn, sig){
 }
 
 function renderTurnTimer(){
-  const el = document.getElementById('turnTimer');
-  if(!el) return;
-  if(!state || (state.phase !== 'special' && state.phase !== 'calling' && state.phase !== 'playing') || !state.turnDeadline){
-    el.style.display = 'none';
-    return;
+  for(let p = 0; p < 4; p++){
+    const t = document.getElementById('timer' + p);
+    if(t){
+      t.classList.remove('show', 'low');
+      t.removeAttribute('title');
+      t.removeAttribute('aria-label');
+    }
   }
+  if(!state || (state.phase !== 'special' && state.phase !== 'calling' && state.phase !== 'playing') || state.turn == null || !state.turnDeadline) return;
+  const pos = (state.turn - MY + 4) % 4;
+  const el = document.getElementById('timer' + pos);
+  if(!el) return;
   const remain = Math.max(0, state.turnDeadline - Date.now());
   const sec = Math.ceil(remain / 1000);
   const prefix = state.phase === 'special' ? '叫特殊牌 ' : (state.phase === 'calling' ? '叫花色 ' : '出牌 ');
-  el.style.display = 'block';
-  el.textContent = prefix + '⏱ ' + sec + 's';
+  el.classList.add('show');
   el.classList.toggle('low', sec <= 5);
+  el.innerHTML = '<span>' + sec + '</span><span class="unit">s</span>';
+  const label = prefix + '剩余 ' + sec + ' 秒';
+  el.title = label;
+  el.setAttribute('aria-label', label);
 }
 
 /* ===== 开局 ===== */
